@@ -36,6 +36,18 @@ input,textarea{font:inherit;font-size:15px;width:100%;border:1.5px solid #dfe2e8
 .btn.o{background:#F05A28;color:#fff}.btn.g{background:#0866ff;color:#fff}.btn.w{background:#fff;border:1.5px solid #dfe2e8;color:#1f2430}.btn.t{background:none;color:#8a91a0}
 .ref{text-align:center;background:#fff1e8;border:1.5px dashed #F05A28;border-radius:14px;padding:14px;margin-bottom:10px}
 .ref small{display:block;font-size:12.5px;color:#5b6270}.ref b{font-size:32px;letter-spacing:2px;color:#F05A28}
+.bar{display:flex;align-items:flex-start;margin:10px 0 12px}
+.bar .s{flex:1;text-align:center;font-size:11px;color:#8a91a0;position:relative;font-weight:700;line-height:1.35}
+.bar .s i{display:flex;width:30px;height:30px;border-radius:50%;background:#dfe2e8;color:#fff;font-style:normal;font-weight:900;align-items:center;justify-content:center;margin:0 auto 5px;position:relative;z-index:1;font-size:14px}
+.bar .s:not(:first-child)::before{content:"";position:absolute;top:14px;left:-50%;width:100%;height:3px;background:#dfe2e8}
+.bar .s.d{color:#0e7a3b}.bar .s.d i{background:#139A4B}.bar .s.d::before{background:#139A4B}
+.bar .s.n{color:#F05A28}.bar .s.n i{background:#F05A28;box-shadow:0 0 0 5px #ffe1d3}.bar .s.n::before{background:#139A4B}
+.ok{background:#f1f2f5;border:1.5px solid #dfe2e8;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.ok b{display:block;font-size:16.5px;color:#5b6270}.ok span{font-size:13px;line-height:1.5;color:#5b6270}
+.ok.good{background:#e6f8ee;border-color:#139A4B}.ok.good b{color:#0e7a3b}.ok.good span{color:#2d5a41}
+.ok.bad{background:#fffbe6;border-color:#f5c542}.ok.bad b,.ok.bad span{color:#92400e}
+.nx{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:13.5px;line-height:1.5}
+.nx i{flex:none;width:24px;height:24px;border-radius:50%;background:#F05A28;color:#fff;font-style:normal;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
 pre{font:inherit;font-size:13px;line-height:1.6;white-space:pre-wrap;color:#3a4150}
 .tot{display:flex;justify-content:space-between;font-weight:900;font-size:16px;margin:12px 2px 2px}
 .dim{font-size:12px;color:#8a91a0;margin:2px 2px 8px}
@@ -73,14 +85,24 @@ pre{font:inherit;font-size:13px;line-height:1.6;white-space:pre-wrap;color:#3a41
 </div></div>
 
 <div id="pDone" class="hide"><div class="bd">
-  <div style="text-align:center;font-size:44px;margin:16px 0 4px">✅</div>
-  <div style="text-align:center;font-weight:900;font-size:18px;margin-bottom:12px" id="doneT">คัดลอกออเดอร์แล้ว!</div>
+  <div class="bar">
+    <div class="s d"><i>✓</i>เลือกเมนู</div>
+    <div class="s" id="st2"><i>2</i>ร้านได้รับ<br>ออเดอร์</div>
+    <div class="s" id="st3"><i>3</i>ส่งแชต<br>ยืนยัน</div>
+    <div class="s"><i>4</i>ร้านแจ้ง<br>ค่าส่ง</div>
+  </div>
+  <div class="ok" id="stBox"><b id="stT">⏳ กำลังส่งออเดอร์เข้าร้าน…</b><span id="stD">รอสักครู่นะคะ</span></div>
   <div class="warn hide" id="warn"></div>
   <div class="ref"><small>รหัสอ้างอิงของคุณ</small><b id="code">BF-0000</b></div>
-  <div class="card"><pre id="txt"></pre></div>
-  <div class="dim" style="text-align:center">เปิดแชตร้าน แล้ว <b>วาง (Paste)</b> ข้อความนี้ส่งได้เลย</div>
+  <div class="card" style="padding:8px 12px">
+    <div class="nx"><i>1</i><span>กดปุ่ม <b>"เปิดแชต Facebook ร้าน"</b> ด้านล่าง</span></div>
+    <div class="nx"><i>2</i><span>กด <b>วาง (Paste)</b> แล้วกดส่ง — ข้อความออเดอร์ถูกคัดลอกให้แล้ว <b>ไม่ต้องแคปหน้าจอ</b></span></div>
+    <div class="nx"><i>3</i><span>รอร้านตอบ <b>ยืนยันออเดอร์ + ค่าส่ง</b> ในแชต</span></div>
+  </div>
   <a class="btn g" id="chat" target="_blank" rel="noopener">💬 เปิดแชต Facebook ร้าน</a>
-  <button class="btn w" onclick="copyText(lastText,true)">📋 คัดลอกอีกครั้ง</button>
+  <button class="btn w" onclick="copyText(lastText,true)" id="doneT">📋 คัดลอกข้อความอีกครั้ง</button>
+  <button class="btn t" onclick="$('txtBox').classList.toggle('hide')">ดูรายการที่สั่ง ▾</button>
+  <div class="card hide" id="txtBox"><pre id="txt"></pre></div>
   <button class="btn t" onclick="show('pCart')">‹ กลับไปแก้รายการ</button>
 </div></div>
 
@@ -158,7 +180,7 @@ function copyText(t,toast){
   let ok=false;
   try{const a=document.createElement('textarea'); a.value=t; a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.focus(); a.select(); ok=document.execCommand('copy'); a.remove();}catch(e){}
   if(navigator.clipboard) navigator.clipboard.writeText(t).catch(()=>{});
-  if(toast) $('doneT').textContent='คัดลอกอีกครั้งแล้ว!';
+  if(toast){ $('doneT').textContent='✓ คัดลอกแล้ว — ไปวางในแชตได้เลย'; setTimeout(()=>{$('doneT').textContent='📋 คัดลอกข้อความอีกครั้ง';},2500); }
   return ok;
 }
 function newCode(){return 'BF-'+String(Math.floor(1000+Math.random()*9000));}
@@ -198,13 +220,22 @@ function checkTime(){
   } else if(isClosed()) return bad('ตอนนี้ร้านปิดรับออเดอร์ — เลือก "นัดเวลา (สั่งล่วงหน้า)" ได้ค่ะ');
   return true;
 }
+function setSt(k){
+  const b=$('stBox'), s2=$('st2'), s3=$('st3');
+  b.className='ok'+(k==='good'?' good':k==='bad'?' bad':'');
+  s2.className='s'+(k==='good'?' d':''); s2.querySelector('i').textContent=k==='good'?'✓':'2';
+  s3.className='s'+(k==='wait'?'':' n');
+  if(k==='good'){ $('stT').textContent='✅ ร้านได้รับออเดอร์ของคุณแล้ว'; $('stD').textContent='เหลืออีกขั้นเดียว — ส่งแชตมายืนยันออเดอร์ เพื่อให้ร้านคิดค่าส่งและแจ้งช่องทางชำระ'; }
+  else if(k==='bad'){ $('stT').textContent='⚠️ ยังส่งออเดอร์เข้าร้านไม่ได้'; $('stD').textContent='ไม่เป็นไร — ส่งข้อความในแชตได้ตามปกติ ร้านจะรับออเดอร์จากข้อความค่ะ'; }
+  else { $('stT').textContent='⏳ กำลังส่งออเดอร์เข้าร้าน…'; $('stD').textContent='รอสักครู่นะคะ'; }
+}
 async function doCopy(){
   if(!Object.keys(cart).length) return;
   if(!checkTime()) return;
   let code=newCode(), o=build(code);
   lastText=o.text; lastCode=code;
   copyText(o.text);                       // คัดลอกทันทีในจังหวะที่กดปุ่ม
-  $('code').textContent=code; $('txt').textContent=o.text; $('doneT').textContent='คัดลอกออเดอร์แล้ว!'; $('warn').classList.add('hide');
+  $('code').textContent=code; $('txt').textContent=o.text; $('warn').classList.add('hide'); setSt('wait');
   show('pDone');
   try{
     let st=await put(o), tries=0;
@@ -214,7 +245,8 @@ async function doCopy(){
         $('warn').textContent='รหัสอ้างอิงเปลี่ยนเป็น '+code+' — กรุณากด "คัดลอกอีกครั้ง" ก่อนวางในแชต'; $('warn').classList.remove('hide'); }
     }
     if(!(st>=200&&st<300)) throw 0;
-  }catch(e){ $('warn').textContent='ส่งรหัสเข้าระบบร้านไม่สำเร็จ (เน็ต?) — วางข้อความในแชตได้ตามปกติ ร้านจะอ่านจากข้อความค่ะ'; $('warn').classList.remove('hide'); }
+    setSt('good');
+  }catch(e){ setSt('bad'); }
 }
 $('chat').href=CHAT;
 load();
