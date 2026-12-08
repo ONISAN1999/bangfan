@@ -188,10 +188,8 @@ function build(code){
   const items=[], extra={}; let body='';
   Object.keys(cart).forEach(k=>{const it=item(k),c=cart[k],os=sel(k);
     const note=os.map(o=>o.name).concat((c.note||'').trim()?[(c.note||'').trim()]:[]).join(' · ');
-    items.push({n:it.name,q:c.q,p:it.price,note});
-    os.forEach(o=>{if(+o.price>0){extra[o.name]=extra[o.name]||{n:o.name,q:0,p:+o.price,note:''}; extra[o.name].q+=c.q;}});
+    items.push({n:it.name,q:c.q,p:unit(k),note});
     body+='×'+c.q+' '+it.name+' '+(c.q*unit(k))+(note?' ('+note+')':'')+'\n';});
-  for(const n in extra) items.push(extra[n]);
   const place=$('place').value.trim(), note=$('note').value.trim();
   let preAt=0, preTxt='';
   if(when==='pre'&&$('preD').value&&$('preT').value){const d=new Date($('preD').value+'T'+$('preT').value); if(!isNaN(d)){preAt=d.getTime(); preTxt=d.getDate()+'/'+(d.getMonth()+1)+' เวลา '+$('preT').value+' น.';}}
