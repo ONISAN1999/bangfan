@@ -16,7 +16,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif;bac
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mi{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1.5px #e3e5ea}
 .mi.on{box-shadow:0 0 0 2px #F05A28}
-.im{position:relative;aspect-ratio:1/1;background:linear-gradient(135deg,#fbbfa6,#F05A28);display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden}
+.im{position:relative;isolation:isolate;aspect-ratio:1/1;background:linear-gradient(135deg,#fbbfa6,#F05A28);display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden}
 .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .im .act{position:absolute;right:8px;bottom:8px;z-index:2}
 .im .add{width:42px;height:42px;font-size:22px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
@@ -28,7 +28,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif;bac
 .add,.stp button{width:36px;height:36px;border-radius:50%;border:1.5px solid #F05A28;background:#fff;color:#F05A28;font-weight:900;font-size:19px;flex:none}
 .add,.stp button.f{background:#F05A28;color:#fff}
 .stp{display:flex;align-items:center;gap:8px;font-weight:900;font-size:16px}
-.cart{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:calc(100% - 24px);max-width:536px;background:#1f2430;color:#fff;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:10px;border:0;font:inherit;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.cart{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:14px;width:calc(100% - 24px);max-width:536px;background:#1f2430;color:#fff;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:10px;border:0;font:inherit;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .cart .n{background:#F05A28;border-radius:8px;padding:2px 10px;font-weight:900}.cart b{flex:1;font-size:15px;text-align:left}.cart span{font-weight:900}
 .card{background:#fff;border:1.5px solid #e3e5ea;border-radius:14px;padding:12px;margin-bottom:10px}
 .line{display:flex;gap:8px;padding:9px 0;border-bottom:1px dashed #e3e5ea;font-size:14px;align-items:flex-start}
