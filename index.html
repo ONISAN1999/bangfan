@@ -23,7 +23,7 @@ body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif;bac
 .im .stp{background:#fff;border-radius:999px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .im .soldt{position:absolute;z-index:2;color:#fff;font-weight:900;font-size:17px;text-shadow:0 1px 5px #000}
 .mi.out .im{background:#6b7280}.mi.out .im img{filter:grayscale(1) brightness(.55)}
-.mi .t{padding:8px 10px 11px}.mi .t b{display:block;font-size:14px;line-height:1.35;min-height:2.7em}.mi .t small{display:block;font-size:11.5px;color:#6b7280}
+.mi .t{padding:8px 10px 11px}.mi .t b{display:block;font-size:14px;line-height:1.35;min-height:2.7em}.mi .t small{display:block;font-size:12.5px;font-weight:700;color:#3a4150;margin-top:1px}
 .mi .t em{display:block;font-style:normal;font-weight:900;color:#F05A28;font-size:16px;margin-top:2px}.mi.out .t b,.mi.out .t em{color:#8a91a0}
 .add,.stp button{width:36px;height:36px;border-radius:50%;border:1.5px solid #F05A28;background:#fff;color:#F05A28;font-weight:900;font-size:19px;flex:none}
 .add,.stp button.f{background:#F05A28;color:#fff}
@@ -159,7 +159,7 @@ function drawMenu(){
   const pic=(c,it)=>icon(c.name)+(it.img?`<img src="${esc(it.img)}" alt="" loading="lazy" onerror="this.remove()">`:'');
   $('menu').innerHTML=cats.map((c,ci)=>`<div class="sec" id="sec${ci}">${esc(c.name)}</div><div class="grid">`+c.items.map((it,ii)=>{
     const k=key(ci,ii), q=cart[k]?cart[k].q:0;
-    if(sold[sk(it.name)]) return `<div class="mi out"><div class="im">${pic(c,it)}<span class="soldt">หมดชั่วคราว</span></div><div class="t"><b>${esc(it.name)}</b><em>${it.price} บาท</em></div></div>`;
+    if(sold[sk(it.name)]) return `<div class="mi out"><div class="im">${pic(c,it)}<span class="soldt">หมดชั่วคราว</span></div><div class="t"><b>${esc(it.name)}</b>${it.desc?`<small style="color:#8a91a0">${esc(it.desc)}</small>`:''}<em>${it.price} บาท</em></div></div>`;
     return `<div class="mi ${q?'on':''}"><div class="im">${pic(c,it)}<div class="act">`+
       (q?`<div class="stp"><button aria-label="ลดจำนวน" onclick="chg('${k}',-1)">−</button>${q}<button aria-label="เพิ่มจำนวน" class="f" onclick="chg('${k}',1)">+</button></div>`:`<button class="add" aria-label="เพิ่ม ${esc(it.name)}" onclick="chg('${k}',1)">+</button>`)+
       `</div></div><div class="t"><b>${esc(it.name)}</b>${it.desc?`<small>${esc(it.desc)}</small>`:''}<em>${it.price} บาท</em>${q?optHtml(k):(it.opts&&it.opts.length?`<span class="hint">เลือกได้: ${esc(it.opts.map(o=>o.name).join(' / '))}</span>`:'')}</div></div>`;
@@ -181,7 +181,7 @@ function drawCart(){
   const ks=Object.keys(cart);
   if(!ks.length){show('pMenu');return;}
   $('lines').innerHTML=ks.map(k=>{const it=item(k),c=cart[k];
-    return `<div class="line"><b>×${c.q}</b><div class="x">${esc(it.name)}${optHtml(k)}<input placeholder="โน้ต เช่น ไม่เผ็ด" maxlength="60" value="${esc(c.note)}" oninput="cart['${k}'].note=this.value"></div><div style="text-align:right"><em>${c.q*unit(k)}</em><div class="stp" style="margin-top:6px"><button onclick="chg('${k}',-1)">−</button>${c.q}<button class="f" onclick="chg('${k}',1)">+</button></div><button class="del" onclick="del('${k}')">🗑 ลบ</button></div></div>`;}).join('');
+    return `<div class="line"><b>×${c.q}</b><div class="x">${esc(it.name)}${it.desc?`<span class="hint">${esc(it.desc)}</span>`:''}${optHtml(k)}<input placeholder="โน้ต เช่น ไม่เผ็ด" maxlength="60" value="${esc(c.note)}" oninput="cart['${k}'].note=this.value"></div><div style="text-align:right"><em>${c.q*unit(k)}</em><div class="stp" style="margin-top:6px"><button onclick="chg('${k}',-1)">−</button>${c.q}<button class="f" onclick="chg('${k}',1)">+</button></div><button class="del" onclick="del('${k}')">🗑 ลบ</button></div></div>`;}).join('');
   $('sum').textContent=total()+' บาท';
 }
 function chips(id,cb){$(id).addEventListener('click',e=>{const b=e.target.closest('button'); if(!b)return; $(id).querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); cb(b.dataset.v);});}
